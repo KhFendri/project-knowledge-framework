@@ -21,6 +21,22 @@ const p=project('Project A');
 const file=rel=>path.join(p,rel);
 fs.writeFileSync(file('AGENTS.md'),'Existing rules\r\n');
 assert.equal(JSON.parse(run(p)).created,true);
+// Guard the capture contract for existing projects and newly seeded vaults.
+const capture=fs.readFileSync(path.join(plugin,'skills/pkf-capture/SKILL.md'),'utf8');
+const playbook=fs.readFileSync(file('Knowledge/Playbook.md'),'utf8');
+for(const rules of [capture,playbook]){
+  assert.match(rules,/future teammate misunderstand/);
+  assert.match(rules,/nothing qualifies, leave the vault unchanged/);
+  assert.match(rules,/design language/);
+  assert.match(rules,/Skip activity logs/);
+  assert.match(rules,/lasting dependency/);
+}
+const asset=fs.readFileSync(file('Knowledge/Templates/Asset.md'),'utf8');
+assert.match(asset,/editable master/);
+assert.match(asset,/Design and usage/);
+assert.doesNotMatch(asset,/Decisions and constraints/);
+console.log('Passed: relevance guidance and asset template.');
+
 const agent=fs.readFileSync(file('AGENTS.md'),'utf8');
 assert.ok(agent.startsWith('Existing rules\r\n'));
 assert.equal(JSON.parse(run(p,'check')).notes,5);

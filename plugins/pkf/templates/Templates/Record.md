@@ -6,9 +6,11 @@ date:
 
 # Short title
 
+Keep only sections that help a future project decision or implementation. Remove this prompt and unused headings.
+
 ## Claim or choice
 
-## Source, date and owner
+## Evidence or decision authority
 
 ## Rationale and alternatives
 
