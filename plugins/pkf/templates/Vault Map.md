@@ -1,6 +1,6 @@
 # Vault Map
 
-[[Start Here]] holds the current brief. [[Playbook]] defines how it changes.
+[[Start Here]] holds the current brief.
 
 | Location | What belongs here |
 | --- | --- |

@@ -1,6 +1,6 @@
 # Start Here
 
-[[Vault Map]] · [[Playbook]]
+[[Vault Map]]
 
 ## Project and purpose
 {{project}} — purpose still to be confirmed.
