@@ -35,14 +35,14 @@ Initialization creates `Knowledge/` and adds a bounded section to the project's 
 
 **Try it** · Record a decision and its rationale. Start a new chat and ask which decision is current, where the evidence lives and what still needs review.
 
-[Installation, troubleshooting and removal](docs/setup.md) · [Read the playbook](plugins/pkf/templates/Playbook.md)
+[Installation, troubleshooting and removal](docs/setup.md) · [Read the playbook](plugins/pkf/Playbook.md)
 
 ## The three layers
 
 | Layer | Responsibility | Where to look |
 | --- | --- | --- |
 | **01 · Knowledge** | Preserve decisions, requirements, evidence, diagrams and assets. | [Start Here](plugins/pkf/templates/Start%20Here.md) and [Vault Map](plugins/pkf/templates/Vault%20Map.md) |
-| **02 · Playbook** | Define how to classify information, handle changes and maintain links. | [Project rules](plugins/pkf/templates/Playbook.md) and [templates](plugins/pkf/templates/Templates) |
+| **02 · Playbook** | Define how to classify information, handle changes and maintain links. | [Plugin rules](plugins/pkf/Playbook.md) and [templates](plugins/pkf/templates/Templates) |
 | **03 · Integration** | Bring relevant context into each session and record authorized outcomes. | [Codex skills](plugins/pkf/skills) and [initializer](plugins/pkf/scripts/pkf.mjs) |
 
 ## When does the vault change?

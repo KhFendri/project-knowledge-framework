@@ -14,6 +14,8 @@ function run(p,mode='init',ok=true){
 }
 for(const s of ['init','capture','retrieve','maintain']){
   const skill=fs.readFileSync(path.join(plugin,'skills','pkf-'+s,'SKILL.md'),'utf8').replaceAll('\r','');
+  assert.match(skill,/\.\.\/\.\.\/Playbook\.md/);
+  assert.doesNotMatch(skill,/Knowledge\/Playbook\.md/);
   assert.ok(skill.startsWith('---\nname: pkf-'+s+'\ndescription: '));
   assert.match(skill,/^description: [^:\n]{20,1024}\n---\n/m);
 }
@@ -22,15 +24,13 @@ const file=rel=>path.join(p,rel);
 fs.writeFileSync(file('AGENTS.md'),'Existing rules\r\n');
 assert.equal(JSON.parse(run(p)).created,true);
 // Guard the capture contract for existing projects and newly seeded vaults.
-const capture=fs.readFileSync(path.join(plugin,'skills/pkf-capture/SKILL.md'),'utf8');
-const playbook=fs.readFileSync(file('Knowledge/Playbook.md'),'utf8');
-for(const rules of [capture,playbook]){
-  assert.match(rules,/future teammate misunderstand/);
-  assert.match(rules,/nothing qualifies, leave the vault unchanged/);
-  assert.match(rules,/design language/);
-  assert.match(rules,/Skip activity logs/);
-  assert.match(rules,/lasting dependency/);
-}
+assert.equal(fs.existsSync(file('Knowledge/Playbook.md')),false);
+const rules=fs.readFileSync(path.join(plugin,'Playbook.md'),'utf8');
+assert.match(rules,/future teammate misunderstand/);
+assert.match(rules,/nothing qualifies, leave the vault unchanged/);
+assert.match(rules,/design language/);
+assert.match(rules,/Skip activity logs/);
+assert.match(rules,/lasting dependency/);
 const asset=fs.readFileSync(file('Knowledge/Templates/Asset.md'),'utf8');
 assert.match(asset,/editable master/);
 assert.match(asset,/Design and usage/);
@@ -39,7 +39,27 @@ console.log('Passed: relevance guidance and asset template.');
 
 const agent=fs.readFileSync(file('AGENTS.md'),'utf8');
 assert.ok(agent.startsWith('Existing rules\r\n'));
-assert.equal(JSON.parse(run(p,'check')).notes,5);
+assert.equal(JSON.parse(run(p,'check')).notes,4);
+assert.doesNotMatch(agent,/Knowledge\/Playbook/);
+const legacy=project('Legacy');
+run(legacy);
+const startup=path.join(legacy,'AGENTS.md');
+const original=fs.readFileSync(startup,'utf8').replace(
+  'Knowledge/Start Here.md and Knowledge/Vault Map.md relative to this file. Use the PKF plugin Playbook for framework rules',
+  'Knowledge/Start Here.md, Knowledge/Vault Map.md and Knowledge/Playbook.md relative to this file'
+).replaceAll('\n','\r\n');
+assert.match(original,/Knowledge\/Playbook/);
+fs.writeFileSync(startup,original);
+const local=path.join(legacy,'Knowledge/Playbook.md');
+fs.writeFileSync(local,'Custom project rules');
+fs.appendFileSync(path.join(legacy,'Knowledge/Start Here.md'),'\n[[Playbook]]');
+assert.equal(JSON.parse(run(legacy,'check')).notes,5);
+assert.equal(JSON.parse(run(legacy)).addedInstructions,false);
+assert.equal(fs.readFileSync(local,'utf8'),'Custom project rules');
+assert.equal(fs.readFileSync(startup,'utf8'),original);
+fs.writeFileSync(startup,original.replace('Follow relevant links','Edited instructions'));
+assert.match(run(legacy,'init',false),/modified PKF block/);
+console.log('Passed: plugin-owned Playbook, legacy vault preservation and modified block guard.');
 fs.appendFileSync(file('Knowledge/Start Here.md'),'\nSaved fact\n');
 assert.equal(JSON.parse(run(p)).created,false);
 assert.equal(fs.readFileSync(file('AGENTS.md'),'utf8'),agent);
