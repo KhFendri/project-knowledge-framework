@@ -10,3 +10,5 @@ Resolve the project root from the selected workspace and its instructions. Paths
 3. Run `node "../../scripts/pkf.mjs" init "PROJECT_ROOT"` with Node 18+. The script creates Knowledge and appends a scoped section to the active root instructions. On conflicts preserve files, describe the issue and do not force a reset.
 4. Read Knowledge/Playbook.md, Vault Map.md and Start Here.md in Knowledge. For a new vault fill the current brief from confirmed project facts only, replacing corresponding empty-state text. Mark tentative ideas explicitly. If no context exists leave the brief open. On reuse never reset the brief.
 5. Run the same script with check instead of init. Report the vault location, startup file and unresolved issues. Existing chats may need a fresh session for instruction discovery.
+
+Apply the Playbook project relevance test to the initial brief. Keep project specifications, design language and current asset references. Omit setup history and session summaries. Leave existing vaults unchanged on reuse.

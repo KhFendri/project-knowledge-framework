@@ -7,11 +7,11 @@ revision:
 
 # Asset title
 
-## Purpose and version
+## What it is and where to use it
+State the asset’s role and current status. Omit unused sections and prompts.
 
-## Editable source and preview
-Add a relative link to the source and embed a preview when available.
+## Current files
+Link the editable master, reusable exports and any required companion files. Embed a preview where useful.
 
-## Decisions and constraints
-
-## Access, dependencies and outstanding checks
+## Design and usage
+Describe the defining characteristics to preserve and any dependency that changes how this asset can be used. Link the governing specification. Exclude setup history and troubleshooting.
