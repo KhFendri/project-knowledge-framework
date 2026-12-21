@@ -6,7 +6,6 @@
 | --- | --- |
 | Records/ | Decisions, proposals, evidence, requirements and asset descriptions. Create on first use. |
 | Assets/ | Editable models, diagrams, previews and other approved attachments. Create on first use. |
-| Templates/ | Copy Record or Asset when starting a note. Templates are not evidence. |
 | Project source tree outside Knowledge/ | Code and build files. Refer to stable module paths and revisions in notes. |
 
 ## Domain index
