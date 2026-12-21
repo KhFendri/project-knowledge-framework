@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {TextDecoder} from 'node:util';
 
 const seed = fileURLToPath(new URL('../templates/', import.meta.url));
-const files = ['Start Here.md','Vault Map.md','Templates/Record.md','Templates/Asset.md'];
+const files = ['Start Here.md','Vault Map.md'];
 const marker = '.pkf.json';
 const start = '<!-- pkf:begin -->';
 const end = '<!-- pkf:end -->';
@@ -61,7 +61,6 @@ function main(){
         .replace('{{date}}',new Date().toISOString().slice(0,10))
         .replace('{{project}}',()=>path.basename(root).replace(/[\r\n[\]<>]/g,' '))]);
       fs.mkdirSync(vault);
-      fs.mkdirSync(path.join(vault,'Templates'));
       for(const [name,body] of contents) fs.writeFileSync(safe(vault,name),body,{flag:'wx'});
       fs.writeFileSync(safe(vault,marker),JSON.stringify({framework:'pkf',schema:1,version:'0.1.0'})+'\n',{flag:'wx'});
     }

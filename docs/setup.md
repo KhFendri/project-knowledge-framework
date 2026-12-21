@@ -40,7 +40,7 @@ The direct script only seeds and checks files. Optional plugin discovery and con
 
 **Knowledge Layer.** Start Here is the briefing. Vault Map describes folders and reading paths. Create domain folders only when needed. Source code stays outside the vault.
 
-**Playbook Layer.** All four skills read the [plugin Playbook](../plugins/pkf/Playbook.md). New vaults contain the project brief, map and two templates. Keep project-specific rules in project instructions outside the managed PKF block. Existing vaults retain their local Playbook, links and startup instructions. Initialization and checks do not migrate them.
+**Playbook Layer.** All four skills read the [plugin Playbook](../plugins/pkf/Playbook.md). New vaults start with two notes, Start Here and Vault Map. Capture uses the [Record](../plugins/pkf/templates/notes/Record.md) and [Asset](../plugins/pkf/templates/notes/Asset.md) templates from the plugin. Only completed project notes belong in the vault. Keep project-specific rules in project instructions outside the managed PKF block. Existing vaults retain their local Playbook, templates, links and startup instructions. Initialization and checks do not migrate them.
 
 **Integration Layer.** Codex discovers project instructions in supported workspaces. Open the project root, especially outside Git. Overrides, context limits and settings can affect discovery. A fresh session should be able to cite the brief and its next action. If it cannot, explicitly select the retrieval skill and check the project root, permissions and instruction discovery. There is no background watcher, guaranteed shutdown callback or automatic Git commit. The assistant refreshes handoffs during authorized work.
 

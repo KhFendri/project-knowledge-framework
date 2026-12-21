@@ -31,7 +31,16 @@ assert.match(rules,/nothing qualifies, leave the vault unchanged/);
 assert.match(rules,/design language/);
 assert.match(rules,/Skip activity logs/);
 assert.match(rules,/lasting dependency/);
-const asset=fs.readFileSync(file('Knowledge/Templates/Asset.md'),'utf8');
+assert.equal(fs.existsSync(file('Knowledge/Templates')),false);
+const capture=fs.readFileSync(path.join(plugin,'skills/pkf-capture/SKILL.md'),'utf8');
+assert.doesNotMatch(capture,/Knowledge\/Templates/);
+for(const name of ['Record','Asset']){
+  const relative='../../templates/notes/'+name+'.md';
+  assert.ok(capture.includes(relative));
+  const source=path.resolve(plugin,'skills/pkf-capture',relative);
+  assert.ok(fs.readFileSync(source,'utf8').includes('type: '+(name==='Asset'?'asset':'proposal')));
+}
+const asset=fs.readFileSync(path.join(plugin,'templates/notes/Asset.md'),'utf8');
 assert.match(asset,/editable master/);
 assert.match(asset,/Design and usage/);
 assert.doesNotMatch(asset,/Decisions and constraints/);
@@ -39,10 +48,16 @@ console.log('Passed: relevance guidance and asset template.');
 
 const agent=fs.readFileSync(file('AGENTS.md'),'utf8');
 assert.ok(agent.startsWith('Existing rules\r\n'));
-assert.equal(JSON.parse(run(p,'check')).notes,4);
+assert.equal(JSON.parse(run(p,'check')).notes,2);
 assert.doesNotMatch(agent,/Knowledge\/Playbook/);
+// Prior release seeded templates without a Playbook. Original releases seeded both.
 const legacy=project('Legacy');
 run(legacy);
+const templates=path.join(legacy,'Knowledge/Templates');
+fs.mkdirSync(templates);
+for(const name of ['Record','Asset']) fs.writeFileSync(path.join(templates,name+'.md'),'Custom '+name);
+assert.equal(JSON.parse(run(legacy,'check')).notes,4);
+assert.equal(JSON.parse(run(legacy)).created,false);
 const startup=path.join(legacy,'AGENTS.md');
 const original=fs.readFileSync(startup,'utf8').replace(
   'Knowledge/Start Here.md and Knowledge/Vault Map.md relative to this file. Use the PKF plugin Playbook for framework rules',
@@ -55,6 +70,7 @@ fs.writeFileSync(local,'Custom project rules');
 fs.appendFileSync(path.join(legacy,'Knowledge/Start Here.md'),'\n[[Playbook]]');
 assert.equal(JSON.parse(run(legacy,'check')).notes,5);
 assert.equal(JSON.parse(run(legacy)).addedInstructions,false);
+for(const name of ['Record','Asset']) assert.equal(fs.readFileSync(path.join(templates,name+'.md'),'utf8'),'Custom '+name);
 assert.equal(fs.readFileSync(local,'utf8'),'Custom project rules');
 assert.equal(fs.readFileSync(startup,'utf8'),original);
 fs.writeFileSync(startup,original.replace('Follow relevant links','Edited instructions'));
@@ -63,6 +79,7 @@ console.log('Passed: plugin-owned Playbook, legacy vault preservation and modifi
 fs.appendFileSync(file('Knowledge/Start Here.md'),'\nSaved fact\n');
 assert.equal(JSON.parse(run(p)).created,false);
 assert.equal(fs.readFileSync(file('AGENTS.md'),'utf8'),agent);
+assert.equal(fs.existsSync(file('Knowledge/Templates')),false);
 assert.match(fs.readFileSync(file('Knowledge/Start Here.md'),'utf8'),/Saved fact/);
 fs.appendFileSync(file('Knowledge/Start Here.md'),'\n[[Missing record]]');
 assert.match(run(p,'check',false),/Missing record/);
