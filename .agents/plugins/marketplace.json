@@ -1,0 +1,17 @@
+{
+  "name": "pkf-local",
+  "plugins": [
+    {
+      "name": "pkf",
+      "source": {
+        "source": "local",
+        "path": "./plugins/pkf"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

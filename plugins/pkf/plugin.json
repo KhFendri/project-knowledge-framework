@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pkf",
+  "version": "0.1.0",
+  "description": "Project Knowledge Framework for local, linked Markdown vaults. Initialize, retrieve, capture and maintain project knowledge.",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "Project Knowledge Framework",
+        "shortDescription": "Maintain project knowledge across chats",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Initialize PKF in this project.",
+          "Resume this project from its PKF vault.",
+          "Check the PKF vault for broken links and outdated decisions."
+        ]
+      }
+    }
+  }
+}

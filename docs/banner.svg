@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="376" viewBox="0 0 1280 376" role="img" aria-labelledby="title desc">
+<title id="title">Project Knowledge Framework</title>
+<desc id="desc">Three linked layers for project knowledge, the playbook and AI integration.</desc>
+<rect width="1280" height="376" rx="24" fill="#10263a"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="62" y="68" fill="#83e3cb" font-weight="700" font-size="21" letter-spacing="4">PKF   /   CODEX PLUGIN</text>
+<g fill="#fffdf5" font-size="74" font-weight="700" letter-spacing="-2">
+<text x="58" y="158">Project Knowledge</text>
+<text x="58" y="236">Framework</text></g>
+<text x="62" y="313" fill="#c9dcdf" font-size="28">A project should be able to explain itself.</text>
+<g transform="translate(1014 184)" stroke="#10263a" stroke-width="6" stroke-linejoin="round">
+<path d="M-181 62 0 -19 181 62 0 143Z" fill="#a4afff"/>
+<path d="M-181 0 0 -81 181 0 0 81Z" fill="#ffc795"/>
+<path d="M-181 -62 0 -143 181 -62 0 19Z" fill="#83e3cb"/>
+<path d="M-80 -62 0 -98 80 -62 0 -26Z M0 -98V-26" fill="none" stroke-width="4"/>
+<g fill="#10263a"><circle cx="-80" cy="-62" r="8"/><circle cy="-98" r="8"/><circle cx="80" cy="-62" r="8"/><circle cy="-26" r="8"/></g></g></g></svg>
