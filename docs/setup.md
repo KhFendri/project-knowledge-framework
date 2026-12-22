@@ -1,4 +1,4 @@
-# Project Knowledge Framework · 0.1.0
+# Project Knowledge Framework · 0.2.0
 
 PKF is a local Codex plugin for keeping project knowledge in an Obsidian-compatible Markdown vault. It works without Obsidian. The launch version uses project instructions for automatic context discovery and four skills for initialization, retrieval, capture and maintenance.
 
@@ -13,6 +13,10 @@ codex plugin list --marketplace pkf-local
 ```
 
 Keep this directory available for future reinstalls. Start a fresh Codex session in your project. Restart the desktop app if needed. The plugin does not sign you into any service.
+
+## Update a local installation
+
+Update the source checkout registered with the marketplace. Then run `codex plugin add pkf@pkf-local` again. Confirm the installed version with `codex plugin list --marketplace pkf-local`. Start a fresh session to load the new skills. Restart the desktop app if the old icon remains visible.
 
 ## First project
 

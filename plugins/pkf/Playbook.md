@@ -1,4 +1,4 @@
-# Project Knowledge Framework · v0.1.0
+# Project Knowledge Framework · v0.2.0
 
 ## Read
 This file belongs to the plugin. Resolve template paths relative to this Playbook. Write populated notes under the selected project’s Knowledge folder. Preserve legacy vault templates and playbooks and check for project-specific requirements. Flag conflicts for review.

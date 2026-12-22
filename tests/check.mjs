@@ -46,6 +46,11 @@ assert.match(asset,/Design and usage/);
 assert.doesNotMatch(asset,/Decisions and constraints/);
 console.log('Passed: relevance guidance and asset template.');
 
+const manifest=JSON.parse(fs.readFileSync(path.join(plugin,'plugin.json'),'utf8'));
+const ui=manifest.extensions['com.openai'].interface;
+for(const icon of [ui.composerIcon,ui.logo]) assert.ok(fs.statSync(path.join(plugin,icon)).size>0);
+assert.equal(JSON.parse(fs.readFileSync(file('Knowledge/.pkf.json'),'utf8')).version,manifest.version);
+console.log('Passed: packaged icons and version.');
 const agent=fs.readFileSync(file('AGENTS.md'),'utf8');
 assert.ok(agent.startsWith('Existing rules\r\n'));
 assert.equal(JSON.parse(run(p,'check')).notes,2);
