@@ -62,7 +62,7 @@ function main(){
         .replace('{{project}}',()=>path.basename(root).replace(/[\r\n[\]<>]/g,' '))]);
       fs.mkdirSync(vault);
       for(const [name,body] of contents) fs.writeFileSync(safe(vault,name),body,{flag:'wx'});
-      fs.writeFileSync(safe(vault,marker),JSON.stringify({framework:'pkf',schema:1,version:'0.1.0'})+'\n',{flag:'wx'});
+      fs.writeFileSync(safe(vault,marker),JSON.stringify({framework:'pkf',schema:1,version:'0.2.0'})+'\n',{flag:'wx'});
     }
     if(!has){
       const exists=!!stat(agent);

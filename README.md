@@ -1,7 +1,7 @@
 ![Project Knowledge Framework — A project should be able to explain itself.](docs/banner.svg)
 
 <p align="center">
-  <strong>Codex plugin · v0.1.0 · Local Markdown · Obsidian optional</strong>
+  <strong>Codex plugin · v0.2.0 · Local Markdown · Obsidian optional</strong>
 </p>
 <p align="center">
   <a href="#quick-start">Quick start</a> &nbsp; / &nbsp;

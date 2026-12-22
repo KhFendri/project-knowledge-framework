@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="416" viewBox="0 0 416 416">
+<title>PKF</title>
+<rect width="416" height="416" rx="76" fill="#10263a"/>
+<g transform="translate(208 208)" stroke="#10263a" stroke-width="6" stroke-linejoin="round">
+<path d="M-181 62 0 -19 181 62 0 143Z" fill="#a4afff"/>
+<path d="M-181 0 0 -81 181 0 0 81Z" fill="#ffc795"/>
+<path d="M-181 -62 0 -143 181 -62 0 19Z" fill="#83e3cb"/>
+<path d="M-80 -62 0 -98 80 -62 0 -26Z M0 -98V-26" fill="none" stroke-width="4"/>
+<g fill="#10263a"><circle cx="-80" cy="-62" r="8"/><circle cy="-98" r="8"/><circle cx="80" cy="-62" r="8"/><circle cy="-26" r="8"/></g></g>
+</svg>
