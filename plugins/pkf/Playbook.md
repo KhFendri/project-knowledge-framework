@@ -1,4 +1,4 @@
-# Project Knowledge Framework · v0.2.0
+# Project Knowledge Framework · v0.3.0
 
 ## Read
 This file belongs to the plugin. Resolve template paths relative to this Playbook. Write populated notes under the selected project’s Knowledge folder. Preserve legacy vault templates and playbooks and check for project-specific requirements. Flag conflicts for review.
@@ -21,6 +21,9 @@ Respect read-only requests. Never store secrets, credentials or unnecessary pers
 3. When direction changes, create the successor, preserve the old rationale and link both ways. Review dependencies across requirements, costs, timelines, code and assets. Mark uncertain impacts for review. Do not silently revise numbers or invent agreement.
 4. Keep code in the source tree. Use `templates/notes/Asset.md` to describe an editable artifact, revision, preview and only essential reuse requirements. Use vault-relative wikilinks or note-relative Markdown links. For external assets record the stable reference, access needs and portability gap.
 5. Update `Knowledge/Start Here.md` with current facts, unresolved risks and the next action. Add domain folders to `Knowledge/Vault Map.md` when needed. Check affected links, inspect changes and report what was saved. Respect concurrent edits. Do not commit or publish without authorization.
+
+## Artifact locations
+Respect the project's existing layout. A Deliverables folder is optional. Keep one maintained source wherever the project uses it. Do not relocate files without authorization. Link the current version from the relevant knowledge record and surface important outputs in Start Here. Include purpose, revision or status if known, and access requirements. Use wikilinks within the vault, note-relative Markdown links for other project files and stable URLs for hosted work. Flag machine-specific dependencies. After moves update links, retain decision context and check both directions where applicable. Review unchecked references separately.
 
 ## Resume and hand off
 After an authorized change that passes the relevance test, refresh affected project facts before finishing. Avoid routine session summaries. Do not wait for a close event. At handoff, test whether a fresh reader can find the goal, latest decision, evidence, unresolved questions and next action. On another machine check linked assets and access first. A generated brief is a dated view, with links to the records behind it.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pkf",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Project Knowledge Framework for local, linked Markdown vaults. Initialize, retrieve, capture and maintain project knowledge.",
   "extensions": {
     "com.openai": {
