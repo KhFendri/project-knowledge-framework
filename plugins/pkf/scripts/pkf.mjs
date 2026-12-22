@@ -62,7 +62,7 @@ function main(){
         .replace('{{project}}',()=>path.basename(root).replace(/[\r\n[\]<>]/g,' '))]);
       fs.mkdirSync(vault);
       for(const [name,body] of contents) fs.writeFileSync(safe(vault,name),body,{flag:'wx'});
-      fs.writeFileSync(safe(vault,marker),JSON.stringify({framework:'pkf',schema:1,version:'0.2.0'})+'\n',{flag:'wx'});
+      fs.writeFileSync(safe(vault,marker),JSON.stringify({framework:'pkf',schema:1,version:'0.3.0'})+'\n',{flag:'wx'});
     }
     if(!has){
       const exists=!!stat(agent);
@@ -78,7 +78,7 @@ function main(){
   }
 }
 function audit(vault){
-  const paths=[], issues=[];
+  const paths=[], issues=[], unchecked=[];
   function walk(dir){
     for(const item of fs.readdirSync(dir,{withFileTypes:true})){
       const name=dir+'/'+item.name;
@@ -94,14 +94,30 @@ function audit(vault){
     const body=read(safe(vault,note)).replace(/~~~[\s\S]*?~~~/g,'').replace(/\x60{3}[\s\S]*?\x60{3}/g,'').replace(/\x60[^\x60\n]*\x60/g,'');
     for(const match of body.matchAll(/\[\[([^|\]#]+)(?:[|#][^\]]*)?\]\]|\]\(([^)\n]+)\)/g)){
       let target=(match[1]||match[2]).split('#')[0].trim().replace(/^<|>$/g,'');
-      if(!target||/^(https?:|mailto:|obsidian:)/i.test(target)) continue;
+      if(!target||/^(mailto:|obsidian:)/i.test(target)) continue;
+      if(match[2] && /^(https?:|file:)/i.test(target)){
+        unchecked.push(note+' -> '+target);
+        continue;
+      }
       try{target=decodeURIComponent(target)}catch{issues.push(note+' malformed link: '+target);continue}
+      if(match[2]){
+        const rel=path.posix.join(path.posix.dirname(note),target);
+        if(path.win32.isAbsolute(target)||/[\\:\0]/.test(target)||rel==='..'||rel.startsWith('../../')){
+          unchecked.push(note+' -> '+target);
+          continue;
+        }
+        if(rel.startsWith('../')){
+          const file=safe(path.dirname(vault),rel.slice(3));
+          if(!stat(file)?.isFile()) issues.push(note+' -> '+target+' (missing project file)');
+          continue;
+        }
+      }
       const found=match[1]?paths.filter(p=>[p,p.replace(/\.md$/,'')].some(n=>n===target||n.endsWith('/'+target))):
         paths.filter(p=>p===path.posix.join(path.posix.dirname(note),target));
       if(found.length!==1) issues.push(note+' -> '+target+(found.length?' (ambiguous)':' (missing or external)'));
     }
   }
-  console.log(JSON.stringify({notes:docs.length,issues},null,2));
+  console.log(JSON.stringify({notes:docs.length,issues,unchecked},null,2));
   if(issues.length) process.exitCode=1;
 }
 try{main()}catch(error){console.error(error.message);process.exitCode=1}

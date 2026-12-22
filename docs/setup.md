@@ -1,4 +1,4 @@
-# Project Knowledge Framework · 0.2.0
+# Project Knowledge Framework · 0.3.0
 
 PKF is a local Codex plugin for keeping project knowledge in an Obsidian-compatible Markdown vault. It works without Obsidian. The launch version uses project instructions for automatic context discovery and four skills for initialization, retrieval, capture and maintenance.
 

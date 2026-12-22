@@ -1,7 +1,7 @@
 ![Project Knowledge Framework — A project should be able to explain itself.](docs/banner.svg)
 
 <p align="center">
-  <strong>Codex plugin · v0.2.0 · Local Markdown · Obsidian optional</strong>
+  <strong>Codex plugin · v0.3.0 · Local Markdown · Obsidian optional</strong>
 </p>
 <p align="center">
   <a href="#quick-start">Quick start</a> &nbsp; / &nbsp;
@@ -67,6 +67,8 @@ PKF relies on the assistant following project instructions. It has no background
 [Read the manifesto as text](MANIFESTO.md) · [Full-size infographic](docs/framework.png) · [Full-size manifesto](docs/manifesto.png)
 
 ## Development
+
+Artifacts can stay in the vault, elsewhere in the project or in a hosted workspace. No folder name is required. For example, from Knowledge/Start Here.md link to a sibling folder with `[Deck](../Presentations/Market%20study.pdf)`. Move linked project folders with the vault. The checker verifies project files without opening their contents. It lists web links, file URLs and paths beyond the project under `unchecked` for manual review.
 
 Run `node tests/check.mjs` from the repository root. Tests use local fixtures and require no API keys or network access. They exercise initialization, repeat runs, conflicts, link checks, missing vaults and moving a vault to another project.
 
